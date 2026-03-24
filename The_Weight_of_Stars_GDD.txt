@@ -1,0 +1,236 @@
+
+# GAME DESIGN DOCUMENT: THE WEIGHT OF STARS
+# Version: 1.0
+# Engine: Godot 4.x
+# Style: 2D Pixel Art Narrative Adventure
+
+--------------------------------------------------------------------------------
+1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+"The Weight of Stars" is a 2D pixel art psychological drama that explores themes 
+of caregiving, grief, addiction, and the heavy burden of guilt. The game blends 
+top-down driving mechanics and logic-based puzzles with a deep branching 
+narrative. Players experience the world through Harvey, a man struggling to hold 
+his family together while his own life spirals out of control.
+
+--------------------------------------------------------------------------------
+2. CHARACTER PROFILES
+--------------------------------------------------------------------------------
+2.1 HARVEY (H) - The Protagonist
+- Physical: Messy brown hair, unkempt beard, tired blue eyes with heavy bags.
+- Personality: A "fixer" who prefers mechanical problems over emotional ones. 
+  Exhausted but dutiful.
+
+2.2 NASH (N) - The Best Friend
+- Physical: Dark brown hair, green-brown eyes.
+- Personality: Charismatic but deeply troubled. He is Harvey's escape, but 
+  carries a hidden struggle with substance abuse.
+
+2.3 ELENA (E) - The Partner
+- Physical: Curly brown hair, kind green eyes, distinct purple glasses.
+- Personality: Intelligent and supportive. She acts as the emotional anchor 
+  Harvey often feels he doesn't deserve.
+
+--------------------------------------------------------------------------------
+3. CORE GAMEPLAY MECHANICS
+--------------------------------------------------------------------------------
+3.1 PANIC ATTACK SYSTEM
+- Trigger: Occurs during high-stress family arguments or triggers of guilt.
+- Visuals: The screen blurs, the UI shakes, and colors desaturate.
+- Mini-game: A "Grounding" rhythm game. Players must click on specific "sensory" 
+  objects in the room (5 things you see, 4 you feel) while holding a button 
+  to match a breathing UI prompt.
+
+3.2 DRIVING & DRAG RACING
+- Stress Relief: Free-driving at night slowly lowers the "Stress Meter."
+- Drag Racing: A technical gear-shifting mini-game used to earn money for 
+  family medical bills. Success brings money; failure increases stress.
+
+3.3 THE "BROKEN ARM" MODIFIER
+- Mechanical Change: Mid-game, Harvey's interaction range is halved.
+- Puzzle Focus: Players cannot lift heavy objects or perform manual chores. 
+  You must use "Brain-over-Brawn" logic, such as using levers, pulleys, 
+  or convincing NPCs to help via dialogue.
+
+3.4 STAR-MAPPING (CONVERSATIONS)
+- Used during the "Bender" week. As Nash and Harvey talk on rooftops, the player 
+  connects stars in the sky to form constellations. Successful mapping 
+  unlocks deeper, more honest dialogue options.
+
+--------------------------------------------------------------------------------
+4. NARRATIVE STRUCTURE
+--------------------------------------------------------------------------------
+4.1 ACT I: THE WEIGHT OF THE HOUSE
+- Plot: Grandfather is diagnosed with cancer. Harvey must manage household 
+  chores and mediate arguments between family members.
+- Task: Balance a "Peace Meter" while keeping the grandfather comfortable.
+
+4.2 ACT II: THE SNAP
+- Plot: Harvey breaks his arm in the middle of the crisis. 
+- Task: Re-learn how to navigate the house and help his grandmother using 
+  logic-based shortcuts and tech-based solutions.
+
+4.3 ACT III: THE WEEK OF NEON
+- Plot: Overwhelmed, Harvey and Nash go on a week-long bender.
+- Task: Spend nights on different rooftops looking at stars. 
+- Climax: The phone rings in the background while Harvey is drunk on a roof. 
+  He ignores it. The grandfather dies during this time.
+
+4.4 ACT IV: THE ECHO
+- Plot: One year later. Nash has committed suicide. 
+- Task: Dealing with the double guilt of missing the goodbye and failing Nash. 
+- Ending: A final drive where Harvey learns to ground himself without a mini-game.
+
+--------------------------------------------------------------------------------
+5. SAMPLE SCRIPT: THE ROOFTOP (ACT III, NIGHT 5)
+--------------------------------------------------------------------------------
+[SCENE START]
+(NASH and HARVEY are lying on a brick rooftop. The city lights are blurred in 
+the background. A bottle sits between them.)
+
+NASH: (Looking up) Do you ever feel like... we're just the static between the 
+      radio stations? Just noise?
+
+HARVEY: (Slowly) I think the noise is the only part that's real, Nash. Everything 
+        else is just a script.
+
+NASH: If it's a script, I want a rewrite. (He laughs, but it sounds hollow.) 
+      Hey, let's just stay here. Let's not go back to the house.
+
+(HARVEY'S phone vibrates in his pocket. The screen UI shows "MISSING CALL: ELENA" 
+and "MISSING CALL: HOSPITAL".)
+
+NASH: Leave it. The stars aren't going anywhere. We are.
+
+(HARVEY looks at the phone, then tosses it further away on the roof.)
+
+HARVEY: Yeah. Just the noise.
+
+[SCENE END]
+
+SAMPLE SCRIPT: THE ROOFTOP (ACT III)
+--------------------------------------------------------------------------------
+(NASH and HARVEY are on a brick roof. The city is a blur of lights below.)
+
+NASH: (Quietly) Do you think the stars look at us and wonder why we're so loud?
+
+HARVEY: I think they don't see us at all, Nash. We're just the static.
+
+NASH: (Nods) Static. I like that. No weight to static.
+
+(HARVEY’S phone vibrates in his pocket. A UI notification pops up: 
+"MISSING CALL: HOSPITAL - 03:14 AM")
+
+NASH: You gonna get that?
+
+HARVEY: (Looks at the sky) No. Not tonight. Tonight, I just want to be static.
+
+(Harvey tosses the phone into his backpack. The screen fades to black.)
+
+
+--------------------------------------------------------------------------------
+6. TECHNICAL IMPLEMENTATION (GODOT 4.X)
+--------------------------------------------------------------------------------
+6.1 GLOBAL STATE MANAGER
+- Track "StressMeter," "PeaceMeter," and "CurrentDay."
+- Use Signals to trigger the Panic Attack UI when StressMeter > 90.
+
+6.2 AUDIO DESIGN
+- Low-Pass Filter: Applied to all audio during Panic Attacks to create a 
+  "muffled" feeling.
+- Dynamic Soundtrack: Piano-heavy for the house, Synth-heavy for the driving.
+
+6.3 SHADERS
+- Vignette Shader: Darkens the edges of the screen as Harvey gets tired.
+- Chromatic Aberration: Used during the Bender week to simulate intoxication.
+--------------------------------------------------------------------------------
+
+================================================================================
+PROJECT TITLE: THE WEIGHT OF STARS
+GENRE: Narrative Adventure / Psychological Drama / Racing Sim
+ENGINE: Godot 4.x
+ART STYLE: 2D Pixel Art (High-detail backgrounds, emotive sprites)
+================================================================================
+
+1. CHARACTER PROFILES
+--------------------------------------------------------------------------------
+1.1 HARVEY (H) - The Protagonist
+- Appearance: Messy brown hair, unkempt beard, tired blue eyes.
+- Role: The caretaker. He tries to "fix" everything around him to avoid 
+  facing his own internal collapse.
+
+1.2 NASH (N) - The Best Friend
+- Appearance: Dark brown hair, green-brown eyes.
+- Role: Harvey’s escape. He is the person Harvey feels most "himself" with, 
+  which makes the eventual loss and guilt much heavier.
+
+1.3 ELENA (E) - The Partner
+- Appearance: Curly brown hair, green eyes, purple glasses.
+- Role: The grounding force. She represents the "normalcy" Harvey is 
+  struggling to maintain.
+
+2. CORE GAMEPLAY MECHANICS
+--------------------------------------------------------------------------------
+2.1 THE "STRESS METER" & PANIC ATTACKS
+- Action: High-stress dialogue or family clashing increases the meter.
+- Mechanic: At 100%, a Panic Attack triggers. The screen blurs and the audio 
+  muffles. The player must complete a "Grounding" mini-game: find 5 blue 
+  objects in the room and match a breathing rhythm using the spacebar.
+
+2.2 DRIVING & DRAG RACING
+- Purpose: Driving is Harvey’s only stress relief. 
+- Mechanic: Top-down driving. Speeding on the highway lowers stress. 
+- Drag Racing: A technical gear-shifting mini-game to earn money for 
+  hospital bills and household expenses.
+
+2.3 THE "BROKEN ARM" (COGNITIVE PUZZLES)
+- Modifier: After Harvey breaks his arm, he cannot "Interact" with heavy items.
+- Gameplay Shift: The player must find "Brain-over-Brawn" solutions. 
+  Example: To move a heavy medical crate, you must find a trolley or 
+  convince a family member to help through a specific dialogue chain.
+
+2.4 STAR-MAPPING (CONVERSATIONS)
+- Setting: The Bender Week. 
+- Mechanic: While Harvey and Nash talk on rooftops, the player connects 
+  stars in the sky to form constellations. Successful mapping unlocks 
+  deeper, more emotional dialogue options.
+
+3. STORY & TASK BREAKDOWN
+--------------------------------------------------------------------------------
+ACT I: THE HOUSE OF GLASS
+- Story: Grandfather gets cancer. Family tension rises.
+- Player Tasks: 
+  * "The Meds Maze": Sort the grandfather's pills in a daily organizer.
+  * "The Peacemaker": Walk through rooms where family is arguing and 
+    choose dialogue to de-escalate the tension.
+
+ACT II: THE SNAP
+- Story: Harvey breaks his arm. The physical burden becomes a mental one.
+- Player Tasks:
+  * "The Remote Repair": Guide Elena over the phone to fix a broken 
+    appliance since you can't use your hand.
+
+ACT III: THE NEON BENDER
+- Story: A week of drinking and stars with Nash.
+- Player Tasks:
+  * "The Rooftop Talks": Connect stars while Nash talks about his struggle.
+  * "The Missing Call": During a deep talk, your phone vibrates (Hospital). 
+    The player must choose to answer or ignore it. (Ignoring leads to the 
+    climax: missing the goodbye).
+
+ACT IV: THE ECHO
+- Story: One year later. Nash is gone.
+- Player Tasks:
+  * "The Cleaning": Pack Nash's apartment. Every item triggers a 2-second 
+    pixel-art memory of the Bender week.
+  * "The Final Drive": Drive to the rooftop one last time to ground yourself.
+
+
+5. TECHNICAL NOTES (GODOT IMPLEMENTATION)
+--------------------------------------------------------------------------------
+- UI Layers: Use CanvasLayers for the "Panic" blur effects.
+- Signals: Use a global signal "stress_changed" to update the world's 
+  saturation levels based on Harvey's mental state.
+- Audio: Apply a "Low-Pass Filter" bus that activates during panic attacks 
+  to simulate the feeling of being underwater/detached.
+================================================================================
